@@ -2,7 +2,7 @@
 // Without it, the page shows the banner picture and plain see-through buttons.
 // The glass follows Glasskit by Aman Sharma (MIT): light bends in a band along the edge, more towards the rim.
 (async () => {
-  const c = document.getElementById('glass'), gl = c.getContext('webgl2', { alpha: false, antialias: false });
+  const c = document.getElementById('glass'), gl = c.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
   if (!gl) return;
   const load = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'img/' + s + '.svg'; });
   const VS = `#version 300 es
@@ -108,7 +108,7 @@ void main(){
   gl.uniform1i(U.uBack, 0); gl.uniform1i(U.uWord, 1); gl.uniform1i(U.uSdf, 2); gl.uniform1i(U.uLights, 3);
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let L = [-.6, -.8], T = [-.6, -.8], queued = 0;
+  let L = [-.6, -.8], T = [-.6, -.8], queued = 0, was = '', empty = false;
   // RODI is drawn at the top, and again at the end, where the eagle comes back and lands
   const spots = [...document.querySelectorAll('.logo')].map(el => ({ el, page: el.closest('.hero, .last') }));
   // Each button carries its own picture of the glass, so it stays with its words as the page scrolls
@@ -120,9 +120,13 @@ void main(){
   });
   function draw(ms) {
     queued = 0;
-    const w = c.clientWidth, h = c.clientHeight, D = Math.min(devicePixelRatio || 1, 2);
+    const w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) return;
+    // as sharp as the screen, up to 4.2 million pixels
+    const D = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(4.2e6 / (w * h))));
     const W = Math.round(w * D), H = Math.round(h * D);
-    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const size = c.width !== W || c.height !== H;
+    if (size) { c.width = W; c.height = H; }
     let turning = 0;
     for (const i of [0, 1]) { const by = T[i] - L[i]; turning += Math.abs(by); L[i] += by * .08; }
     const l = Math.hypot(...L) || 1, s = still.matches ? 0 : ms / 1000;
@@ -131,15 +135,20 @@ void main(){
     // the RODI nearest the screen, how wide its box is (RODI is 748 of the banner's 1200 units), and how far its page has moved
     const at = spots.map(p => ({ r: p.el.getBoundingClientRect(), far: p.page.getBoundingClientRect().top, first: p === spots[0] }))
       .sort((a, b) => Math.abs(a.far) - Math.abs(b.far))[0];
-    const scale = at.r.width / 748, seen = at.r.bottom > -h * .3 && at.r.top < h * 1.3;
+    const scale = at.r.width / 748, mid = at.r.top + at.r.height / 2, seen = mid > -h * .75 && mid < h * 1.4;
+    // the buttons change when the page or the light moves; the eagle moves all the time
+    const now = [w, h, D, scrollY, document.body.scrollHeight].join(), moved = now !== was, relight = moved || turning > .002;
+    was = now;
     gl.uniform2f(U.uRes, W, H);
     gl.uniform2f(U.uLight, L[0] / l, L[1] / l);
     gl.uniform2f(U.uMid, W / 2, (at.r.top + at.r.height / 2) * D);
     gl.uniform1f(U.uLit, at.first ? 1 : 0);
     gl.uniform1f(U.uScale, scale * D);
 
+    let bx = 0, by = 0;
+    gl.disable(gl.SCISSOR_TEST);
     gl.uniform1f(U.uUnit, D);
-    for (const { el, k, x } of buttons) {
+    if (relight) for (const { el, k, x } of buttons) {
       const r = el.getBoundingClientRect();
       if (!r.width || r.bottom < 0 || r.top > h) continue;
       const bw = Math.ceil(r.width * D), bh = Math.ceil(r.height * D);
@@ -151,6 +160,7 @@ void main(){
       gl.uniform4f(U.uBox, (r.left + r.width / 2) * D, (r.top + r.height / 2) * D, r.width / 2 * D, r.height / 2 * D);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       x.drawImage(c, 0, H - bh, bw, bh, 0, 0, bw, bh);
+      bx = Math.max(bx, bw); by = Math.max(by, bh);
     }
 
     gl.viewport(0, 0, W, H);
@@ -159,9 +169,15 @@ void main(){
     gl.uniform4f(U.uBox, 0, 0, 0, 0);
     gl.uniform1f(U.uUnit, scale * D);
     // the eagle drifts, lifts off the letters as you scroll away, and flies in from above to land on the last ones
-    const lift = still.matches ? 0 : at.first ? Math.max(0, -at.far) * .35 : Math.max(0, at.far) * .55;
+    const lift = still.matches ? 0 : at.first ? Math.max(0, -at.far) * .35 : Math.max(0, at.far) * 1.7;
     gl.uniform2f(U.uBird, 12 * Math.sin(s * .45), 5 * Math.sin(s * .8) - lift / scale);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // where to draw: everything after a move, else the eagle's place and the corner the buttons were made in
+    const part = (x, y, a, b) => { gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(x), Math.floor(y), Math.ceil(a), Math.ceil(b)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    if (seen ? moved : !empty || size) { gl.drawArrays(gl.TRIANGLES, 0, 3); empty = !seen; }
+    else {
+      if (bx) part(0, 0, bx, by);
+      if (seen) { const hw = 440 * scale * D, hh = 230 * scale * D, y = H - (mid - lift) * D; part(W / 2 - hw, y - hh, hw * 2, hh * 2); }
+    }
     if (!still.matches && (seen || turning > .002)) next();
   }
   const next = () => { queued ||= requestAnimationFrame(draw); };
