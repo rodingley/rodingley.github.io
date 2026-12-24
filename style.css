@@ -1,0 +1,109 @@
+:root{--ink:#120c1c;--soft:#4b4358;--gutter:max(20px,calc((100vw - 1240px)/2));--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 'Sony Alt','Sony Alt JP','Helvetica Neue',Helvetica,Arial,'Hiragino Sans',sans-serif;background:#efe0f5 url(img/back.svg) 50%/cover fixed;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,ol,dl{margin:0}
+
+/* The background, the letters and the glass eagle are drawn here, behind the page */
+#glass{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .5s}
+.glass #glass{opacity:1}
+
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gutter)}
+.home img{width:76px}
+header nav{display:flex;align-items:center;gap:8px}
+header nav a{padding:10px 14px;text-decoration:none;font-weight:700;font-size:16px}
+header nav a:hover{text-decoration:underline}
+header nav .button{padding:11px 22px;margin-left:6px}
+header nav .button:hover{text-decoration:none}
+
+/* The same clear glass as the eagle. glass.js draws it into a canvas inside each button; the rest is for browsers without it */
+.button{position:relative;display:inline-block;border:0;font:inherit;cursor:pointer;isolation:isolate;color:var(--ink);font-weight:700;line-height:22px;text-align:center;text-decoration:none;padding:15px 28px;border-radius:999px;background:#ffffff40;-webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 0 0 1.5px #ffffffd9,calc(var(--lx,-.6)*-7px) calc(var(--ly,-.8)*-7px + 3px) 16px #2b1f5a38;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.button canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:999px;z-index:-1}
+.button span{display:block}
+.glass .button{background:none;box-shadow:calc(var(--lx,-.6)*-7px) calc(var(--ly,-.8)*-7px + 3px) 16px #2b1f5a38}
+.button:hover canvas{filter:brightness(1.05) saturate(1.25)}
+.button:active{transform:scale(.96)}
+
+/* One page for each thing, one screen each, everything on the middle line */
+.hero,article,.support{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 20px}
+.hero,article,.last{min-height:100vh;min-height:100svh;scroll-snap-align:start}
+@media(min-width:701px){article h2{white-space:nowrap}}
+/* glass.js draws RODI and the eagle over this box, to its width */
+.logo{width:min(84vw,980px,128svh);aspect-ratio:748/300;position:relative}
+.logo img{position:absolute;left:50%;top:50%;width:160.4%;max-width:none;transform:translate(-50%,-50%);transition:opacity .5s;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent)}
+.glass .logo img{opacity:0}
+.hero{overflow:clip}
+h1{font-size:clamp(23px,2.7vw,38px);line-height:1.2;text-wrap:balance;margin:clamp(28px,5vh,56px) 0 32px}
+.hero .button{min-width:180px}
+
+h2{font-size:clamp(38px,5.4vw,72px);line-height:1.04;text-wrap:balance}
+.kind{color:var(--soft);font-size:clamp(17px,1.5vw,21px);margin-top:8px}
+.line{font-size:clamp(17px,1.4vw,19px);max-width:38em;margin-top:14px;text-wrap:balance}
+/* the picture takes the room the words leave, so the whole page fits the screen */
+.shot{width:max(280px,min(100%,920px,(100svh - 450px)*1.708));aspect-ratio:1544/904;object-fit:cover;border-radius:2.85%/4.87%;margin:clamp(24px,3.6vh,40px) 0;box-shadow:0 26px 60px -22px #2a0f4a8c}
+.get{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.meta{color:var(--soft);font-size:15px;margin-top:18px}
+@supports(animation-timeline:view()){
+  .shot{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% cover 48%}
+  @keyframes arrive{from{transform:scale(.84)}}
+}
+
+/* The install panel */
+.sheet{position:fixed;inset:0;margin:auto;width:min(660px,100vw - 32px);height:fit-content;max-height:min(90svh,840px);padding:0;border:0;border-radius:30px;color:var(--ink);text-align:left;overflow:auto;overscroll-behavior:contain;background:#fdf9ffd9;-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:inset 0 0 0 1.5px #fffffff2,0 40px 100px -20px #2a0f4a99;
+  opacity:0;transform:translateY(28px) scale(.97);transition:opacity .36s var(--ease),transform .36s var(--ease),overlay .36s allow-discrete,display .36s allow-discrete}
+.sheet:popover-open{opacity:1;transform:none}
+.sheet::backdrop{background:#f6ecfbc4;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .36s,overlay .36s allow-discrete,display .36s allow-discrete}
+.sheet:popover-open::backdrop{opacity:1}
+@starting-style{.sheet:popover-open{opacity:0;transform:translateY(28px) scale(.97)}.sheet:popover-open::backdrop{opacity:0}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 28px 0 36px}
+h3{font-size:clamp(24px,3.4vw,30px);line-height:1.15}
+.close{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#120c1c14;color:inherit;cursor:pointer}
+.close:hover{background:#120c1c26}
+.body{padding:20px 36px 36px}
+.body ol{list-style:none;padding:0;counter-reset:step}
+.body li{position:relative;padding:0 0 16px 46px;counter-increment:step}
+.body li::before{content:counter(step);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;line-height:28px;text-align:center}
+.body h4{font-size:19px;margin:26px 0 6px}
+.body .button{margin-top:16px;background:#fff9}
+dl{margin-top:22px;font-size:16px;display:grid;gap:8px}
+dl div{display:grid;grid-template-columns:6.4em 1fr}
+dt{color:var(--soft)}
+dd{margin:0}
+.more{margin-top:24px}
+code{font:.88em/1.4 ui-monospace,Menlo,Consolas,monospace;background:#120c1c12;padding:.12em .4em;border-radius:5px;overflow-wrap:anywhere}
+
+.last{display:flex;flex-direction:column}
+.support{flex:1;overflow:clip}
+.support .logo{width:min(66vw,440px)}
+.support h2{margin-top:34px;font-size:clamp(36px,4.4vw,56px)}
+.support .button{margin-top:30px}
+footer{padding:0 20px 30px;text-align:center}
+footer p:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font-weight:700;font-size:16px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.legal{font-size:13px;line-height:1.5;color:var(--soft);max-width:62em;margin:14px auto 0;text-wrap:pretty}
+
+/* The Vita's page dots: one for each page, the lit one is where you are */
+.dots{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:2;display:none}
+.dots a{display:flex;align-items:center;height:26px;padding:0 8px;text-decoration:none}
+.dots a::before{content:"";width:9px;height:9px;border-radius:50%;background:#120c1c4d;transition:background .3s,box-shadow .3s}
+.dots a[aria-current]::before{background:var(--ink);box-shadow:0 0 0 4px #ffffffa6}
+.dots span{margin-left:14px;font-size:14px;font-weight:700;background:var(--ink);color:#fff;padding:3px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span,.dots a:focus-visible span{opacity:1}
+@media(min-width:1000px){.dots{display:block}}
+@media(max-width:700px){
+  header{padding-block:14px}
+  .home img{width:60px}
+  header nav{gap:0}
+  header nav a:not(.button){padding-inline:9px}
+  header nav .button{padding-inline:18px}
+  .shot{width:100%}
+  .sheet{margin:auto 0 0;width:100%;max-width:none;max-height:88svh;border-radius:30px 30px 0 0}
+  .top{padding:22px 18px 0 22px}
+  .body{padding:18px 22px 34px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>rodi: PS Vita apps, ports and homebrew</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Apps, ports and homebrew for the PS Vita by rodi. All free.">
+<meta property="og:title" content="rodi">
+<meta property="og:description" content="Apps, ports and homebrew for the PS Vita. All free.">
+<meta property="og:image" content="https://rodingley.github.io/img/banner.png">
+<meta property="og:url" content="https://rodingley.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="glass" aria-hidden="true"></canvas>
+
+<header>
+  <a class="home" href="#top" aria-label="rodi, back to the top"><img src="img/eagle.svg" alt="" width="640" height="303"></a>
+  <nav aria-label="Main">
+    <a href="#next">Projects</a>
+    <a href="https://github.com/rodingley">GitHub</a>
+    <a class="button" href="https://ko-fi.com/N0Q52CZPS1"><span>Support</span></a>
+  </nav>
+</header>
+
+<nav class="dots" aria-label="Pages">
+  <a href="#top"><span>Start</span></a>
+  <a href="#next"><span>Next</span></a>
+  <a href="#start-screen-music"><span>Start Screen Music</span></a>
+  <a href="#falling-fred"><span>Falling Fred</span></a>
+  <a href="#zombie-tsunami"><span>Zombie Tsunami</span></a>
+  <a href="#support"><span>Support</span></a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="logo"><img src="img/banner.png" alt="RODI, with a glass eagle over the letters" width="1200" height="400"></div>
+  <h1>Apps, Ports and Homebrew for the PS Vita</h1>
+  <a class="button" href="#next"><span>Start</span></a>
+</section>
+
+<article id="next" data-repo="next_vita">
+  <h2>Next</h2>
+  <p class="kind">PS Vita Theme</p>
+  <p class="line">The PlayStation Portal look for the Vita's own home screen and start screen, as if Sony came back and updated it.</p>
+  <img class="shot" src="img/next.webp" alt="Next's picture in the PS Vita's theme settings: blue light and PlayStation shapes under the start screen's peeled corner" width="1356" height="768">
+  <p class="get">
+    <a class="button" data-file="^next\.zip$" href="https://github.com/rodingley/next_vita/releases/download/v1.0/next.zip" aria-label="Download Next"><span>Download</span></a>
+    <button class="button" type="button" popovertarget="next-install" aria-label="How to Install Next"><span>How to Install</span></button>
+  </p>
+  <p class="meta">Version <span data-version>1.0</span><span class="live" hidden>, <span data-downloads></span> downloads</span></p>
+  <div class="sheet" id="next-install" popover role="dialog" aria-labelledby="next-title">
+    <div class="top"><h3 id="next-title">Install Next</h3><button class="close" type="button" popovertarget="next-install" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body">
+      <ol>
+        <li>Install <a href="https://redsquirrel87.com/custom-themes-manager">Custom Themes Manager</a> by Red Squirrel. In HENkaku Settings, turn on "Enable Unsafe Homebrew", then restart the Vita.</li>
+        <li>Make the folder <code>ux0:customtheme/Next/</code> and copy the files from <code>next.zip</code> into it, with <code>theme.xml</code> straight inside.</li>
+        <li>Open Custom Themes Manager and install Next from your local themes.</li>
+        <li>Pick Next in Settings &gt; Theme &amp; Background &gt; Theme.</li>
+      </ol>
+      <dl>
+        <div><dt>Released</dt><dd data-date>14 December 2026</dd></div>
+        <div><dt>Works On</dt><dd>Every homebrew firmware, 3.60 to 3.74</dd></div>
+        <div><dt>Tested On</dt><dd>PCH-1000 with 3.65 (Ensō)</dd></div>
+      </dl>
+      <h4>Next Campaign</h4>
+      <p>A second theme, with the light, rings and spiral of the Portal's launch campaign. It installs the same way, from <code>ux0:customtheme/NextCampaign/</code>.</p>
+      <a class="button" data-file="^nextcampaign\.zip$" href="https://github.com/rodingley/next_vita/releases/download/v1.0/nextcampaign.zip"><span>Download Next Campaign</span></a>
+      <p class="more"><a href="https://github.com/rodingley/next_vita">Next on GitHub</a></p>
+    </div>
+  </div>
+</article>
+
+<article id="start-screen-music" data-repo="startscreenmusic_vita">
+  <h2>Start Screen Music</h2>
+  <p class="kind">PS Vita Plugin</p>
+  <p class="line">Music controls on the PS Vita's start screen, in every language and with every theme.</p>
+  <img class="shot" src="img/start-screen-music.webp" alt="Start Screen Music's panel: the song's cover, title, artist and time, a volume bar, and previous, play and next" width="1544" height="904" loading="lazy">
+  <p class="get">
+    <a class="button" data-file="\.suprx$" href="https://github.com/rodingley/startscreenmusic_vita/releases/download/v1.1.5/startscreenmusic.suprx" aria-label="Download Start Screen Music"><span>Download</span></a>
+    <button class="button" type="button" popovertarget="start-screen-music-install" aria-label="How to Install Start Screen Music"><span>How to Install</span></button>
+  </p>
+  <p class="meta">Version <span data-version>1.1.5</span><span class="live" hidden>, <span data-downloads></span> downloads</span></p>
+  <div class="sheet" id="start-screen-music-install" popover role="dialog" aria-labelledby="start-screen-music-title">
+    <div class="top"><h3 id="start-screen-music-title">Install Start Screen Music</h3><button class="close" type="button" popovertarget="start-screen-music-install" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body">
+      <ol>
+        <li>Copy <code>startscreenmusic.suprx</code> to <code>ur0:tai/</code>.</li>
+        <li>In <code>ur0:tai/config.txt</code>, add this line under <code>*main</code>: <code>ur0:tai/startscreenmusic.suprx</code></li>
+        <li>Restart the Vita.</li>
+      </ol>
+      <p>To remove it, delete that line and restart. If the Vita ever won't start, hold L while it boots: Ensō then skips all plugins.</p>
+      <dl>
+        <div><dt>Released</dt><dd data-date>3 December 2026</dd></div>
+        <div><dt>Works On</dt><dd>Every homebrew firmware, 3.60 to 3.74, with taiHEN</dd></div>
+        <div><dt>Tested On</dt><dd>PCH-1000 with 3.65 (Ensō)</dd></div>
+        <div><dt>Updates</dt><dd>By itself</dd></div>
+      </dl>
+      <p class="more"><a href="https://github.com/rodingley/startscreenmusic_vita">Start Screen Music on GitHub</a></p>
+    </div>
+  </div>
+</article>
+
+<article id="falling-fred" data-repo="fallingfred_vita">
+  <h2>Falling Fred</h2>
+  <p class="kind">PS Vita Port</p>
+  <p class="line">An unofficial fan port of the Android game, with stick, tilt and button controls. You need your own copy.</p>
+  <img class="shot" src="img/falling-fred.webp" alt="Falling Fred: the logo, and Fred falling down a dark shaft" width="1680" height="984" loading="lazy">
+  <p class="get">
+    <a class="button" data-file="\.zip$" href="https://github.com/rodingley/fallingfred_vita/releases/download/v1.0/FallingFred_Vita_v1.0.zip" aria-label="Download Falling Fred"><span>Download</span></a>
+    <button class="button" type="button" popovertarget="falling-fred-install" aria-label="How to Install Falling Fred"><span>How to Install</span></button>
+  </p>
+  <p class="meta">Version <span data-version>1.0</span><span class="live" hidden>, <span data-downloads></span> downloads</span></p>
+  <div class="sheet" id="falling-fred-install" popover role="dialog" aria-labelledby="falling-fred-title">
+    <div class="top"><h3 id="falling-fred-title">Install Falling Fred</h3><button class="close" type="button" popovertarget="falling-fred-install" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body">
+      <ol>
+        <li>Install <code>kubridge.skprx</code> (under <code>*KERNEL</code> in your taiHEN <code>config.txt</code>) and have <code>libshacccg.suprx</code> in <code>ur0:data/</code>. The ShaRKBR33D app puts it there.</li>
+        <li>Copy the APK of your own copy of Falling Fred 1.0.16 for Android to <code>ux0:data/fallingfred/fallingfred.apk</code>.</li>
+        <li>Copy <code>fallingfred.vpk</code> to <code>ux0:data/</code>, then in VitaShell highlight it, press X and choose Yes.</li>
+      </ol>
+      <p>The download's <code>README.txt</code> has the full guide and the controls.</p>
+      <dl>
+        <div><dt>Released</dt><dd data-date>2 December 2026</dd></div>
+        <div><dt>Tested On</dt><dd>PCH-1000 with 3.65</dd></div>
+        <div><dt>Plays</dt><dd>Offline, with no adverts or purchases</dd></div>
+      </dl>
+      <p class="more"><a href="https://github.com/rodingley/fallingfred_vita">Falling Fred on GitHub</a></p>
+    </div>
+  </div>
+</article>
+
+<article id="zombie-tsunami" data-repo="zombietsunami_vita">
+  <h2>Zombie Tsunami</h2>
+  <p class="kind">PS Vita Port</p>
+  <p class="line">An unofficial fan port of the Android game, for PS Vita and PS TV. You need your own copy.</p>
+  <img class="shot" src="img/zombie-tsunami.webp" alt="Zombie Tsunami: a crowd of green zombies chasing two people through a city" width="1680" height="984" loading="lazy">
+  <p class="get">
+    <a class="button" data-file="\.zip$" href="https://github.com/rodingley/zombietsunami_vita/releases/download/v1.0/ZombieTsunami_Vita_v1.0.zip" aria-label="Download Zombie Tsunami"><span>Download</span></a>
+    <button class="button" type="button" popovertarget="zombie-tsunami-install" aria-label="How to Install Zombie Tsunami"><span>How to Install</span></button>
+  </p>
+  <p class="meta">Version <span data-version>1.0</span><span class="live" hidden>, <span data-downloads></span> downloads</span></p>
+  <div class="sheet" id="zombie-tsunami-install" popover role="dialog" aria-labelledby="zombie-tsunami-title">
+    <div class="top"><h3 id="zombie-tsunami-title">Install Zombie Tsunami</h3><button class="close" type="button" popovertarget="zombie-tsunami-install" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body">
+      <ol>
+        <li>Install <code>kubridge.skprx</code> (under <code>*KERNEL</code> in your taiHEN <code>config.txt</code>) and have <code>libshacccg.suprx</code> in <code>ur0:data/</code>. The ShaRKBR33D app puts it there.</li>
+        <li>From your own copy of Zombie Tsunami 4.7.3 for Android, copy <code>libc++_shared.so</code>, <code>libfmod.so</code>, <code>libfmodstudio.so</code> and <code>libcgame.so</code> (in <code>lib/armeabi-v7a/</code>) to <code>ux0:data/zombietsunami/lib/</code>, and the folder <code>assets/res</code> to <code>ux0:data/zombietsunami/assets/res/</code>.</li>
+        <li>Copy <code>zombietsunami.vpk</code> to <code>ux0:data/</code>, then in VitaShell highlight it, press X and choose Yes.</li>
+      </ol>
+      <p>The download's <code>README.txt</code> has the full guide, the controls and the promo codes.</p>
+      <dl>
+        <div><dt>Released</dt><dd data-date>12 November 2026</dd></div>
+        <div><dt>Updates</dt><dd>Checks when it starts, and asks first</dd></div>
+      </dl>
+      <p class="more"><a href="https://github.com/rodingley/zombietsunami_vita">Zombie Tsunami on GitHub</a></p>
+    </div>
+  </div>
+</article>
+
+<section class="last" id="support">
+  <div class="support">
+    <div class="logo"><img src="img/banner.png" alt="" width="1200" height="400" loading="lazy"></div>
+    <h2>Hi, I'm rodi</h2>
+    <p class="line">I make apps, ports and homebrew for the PS Vita, all free. Please support my work and I'll keep bringing new stuff to the Vita. The more support I get, the bigger the projects I can take on.</p>
+    <a class="button" href="https://ko-fi.com/N0Q52CZPS1"><span>Support Me on Ko-fi</span></a>
+  </div>
+  <footer>
+    <p><a href="https://github.com/rodingley">GitHub</a> <a href="https://www.instagram.com/rodingley/">Instagram</a> <span>Discord: rodingley</span></p>
+    <p class="legal">These are unofficial, non-commercial fan projects, not made or approved by Sony Interactive Entertainment or the games' owners. "PlayStation" and "PS Vita" are trademarks of Sony Interactive Entertainment. Falling Fred belongs to Dedalord and Zombie Tsunami to Mobigame. The ports include no game code or game files.</p>
+  </footer>
+</section>
+</main>
+<script src="glass.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
