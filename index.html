@@ -20,7 +20,7 @@
 <header>
   <a class="home" href="#top" aria-label="rodi, back to the top"><img src="img/eagle.svg" alt="" width="640" height="303"></a>
   <nav aria-label="Main">
-    <a href="#next">Projects</a>
+    <a href="#infinity-blade">Projects</a>
     <a href="https://github.com/rodingley">GitHub</a>
     <a class="button" href="https://ko-fi.com/N0Q52CZPS1"><span>Support</span></a>
   </nav>
@@ -28,6 +28,7 @@
 
 <nav class="dots" aria-label="Pages">
   <a href="#top"><span>Start</span></a>
+  <a href="#infinity-blade"><span>Infinity Blade</span></a>
   <a href="#next"><span>Next</span></a>
   <a href="#start-screen-music"><span>Start Screen Music</span></a>
   <a href="#falling-fred"><span>Falling Fred</span></a>
@@ -39,14 +40,45 @@
 <section class="hero" id="top">
   <div class="logo"><img src="img/banner.png" alt="RODI, with a glass eagle over the letters" width="1200" height="400"></div>
   <h1>Apps, Ports and Homebrew for the PS Vita</h1>
-  <a class="button" href="#next"><span>Start</span></a>
+  <a class="button" href="#infinity-blade"><span>Start</span></a>
 </section>
+
+<article id="infinity-blade" data-repo="infinityblade_vita">
+  <h2>Infinity Blade</h2>
+  <p class="kind">PS Vita Port</p>
+  <p class="line">An unofficial fan port of the iOS game, with full button and stick controls, trophies and 60 frames a second. You need your own copy.</p>
+  <img class="shot" src="img/infinity-blade.webp" alt="Infinity Blade: the logo in the sky beside the God King's castle on its hill" width="1370" height="802">
+  <p class="get">
+    <a class="button" data-file="_v[\d.]+\.zip$" href="https://github.com/rodingley/infinityblade_vita/releases/download/v1.0/InfinityBlade_Vita_v1.0.zip" aria-label="Download Infinity Blade"><span>Download</span></a>
+    <button class="button" type="button" popovertarget="infinity-blade-install" aria-label="How to Install Infinity Blade"><span>How to Install</span></button>
+  </p>
+  <p class="meta">Version <span data-version>1.0</span><span class="live" hidden>, <span data-downloads></span> downloads</span></p>
+  <div class="sheet" id="infinity-blade-install" popover role="dialog" aria-labelledby="infinity-blade-title">
+    <div class="top"><h3 id="infinity-blade-title">Install Infinity Blade</h3><button class="close" type="button" popovertarget="infinity-blade-install" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body">
+      <ol>
+        <li>Install <code>kubridge.skprx</code> (under <code>*KERNEL</code> in your taiHEN <code>config.txt</code>) and have <code>libshacccg.suprx</code> in <code>ur0:data/</code>. The ShaRKBR33D app puts it there.</li>
+        <li>For the trophies, install Rinnegatamante's NoTrpDrm plugin (under <code>*main</code>).</li>
+        <li>Copy <code>InfinityBlade.vpk</code> to <code>ux0:VPK/</code>, then in VitaShell highlight it, press X and choose Yes.</li>
+        <li>Copy the decrypted IPA of your own copy of Infinity Blade 1.4.3 for iOS to <code>ux0:data/InfinityBlade/</code>. The game unpacks it on the first start.</li>
+      </ol>
+      <p>The download's <code>README.txt</code> has the full guide, a quicker way to add the game with a computer, and the controls.</p>
+      <dl>
+        <div><dt>Released</dt><dd data-date>25 December 2026</dd></div>
+        <div><dt>Tested On</dt><dd>PCH-1000 with 3.65</dd></div>
+        <div><dt>Plays</dt><dd>Offline, with no adverts or purchases</dd></div>
+        <div><dt>Updates</dt><dd>Checks when it starts, and asks first</dd></div>
+      </dl>
+      <p class="more"><a href="https://github.com/rodingley/infinityblade_vita">Infinity Blade on GitHub</a></p>
+    </div>
+  </div>
+</article>
 
 <article id="next" data-repo="next_vita">
   <h2>Next</h2>
   <p class="kind">PS Vita Theme</p>
   <p class="line">The PlayStation Portal look for the Vita's own home screen and start screen, as if Sony came back and updated it.</p>
-  <img class="shot" src="img/next.webp" alt="Next's picture in the PS Vita's theme settings: blue light and PlayStation shapes under the start screen's peeled corner" width="1356" height="768">
+  <img class="shot" src="img/next.webp" alt="Next's picture in the PS Vita's theme settings: blue light and PlayStation shapes under the start screen's peeled corner" width="1356" height="768" loading="lazy">
   <p class="get">
     <a class="button" data-file="^next\.zip$" href="https://github.com/rodingley/next_vita/releases/download/v1.0/next.zip" aria-label="Download Next"><span>Download</span></a>
     <button class="button" type="button" popovertarget="next-install" aria-label="How to Install Next"><span>How to Install</span></button>
@@ -170,7 +202,7 @@
   </div>
   <footer>
     <p><a href="https://github.com/rodingley">GitHub</a> <a href="https://www.instagram.com/rodingley/">Instagram</a> <span>Discord: rodingley</span></p>
-    <p class="legal">These are unofficial, non-commercial fan projects, not made or approved by Sony Interactive Entertainment or the games' owners. "PlayStation" and "PS Vita" are trademarks of Sony Interactive Entertainment. Falling Fred belongs to Dedalord and Zombie Tsunami to Mobigame. The ports include no game code or game files.</p>
+    <p class="legal">These are unofficial, non-commercial fan projects, not made or approved by Sony Interactive Entertainment or the games' owners. "PlayStation" and "PS Vita" are trademarks of Sony Interactive Entertainment. Infinity Blade belongs to Epic Games, Falling Fred to Dedalord and Zombie Tsunami to Mobigame. The ports include no game code or game files.</p>
   </footer>
 </section>
 </main>
