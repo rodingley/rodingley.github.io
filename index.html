@@ -20,7 +20,7 @@
 <header>
   <a class="home" href="#top" aria-label="rodi, back to the top"><img src="img/eagle.svg" alt="" width="640" height="303"></a>
   <nav aria-label="Main">
-    <a href="#power-options">Projects</a>
+    <a href="#infinity-blade">Projects</a>
     <a href="https://github.com/rodingley">GitHub</a>
     <a class="button" href="https://ko-fi.com/N0Q52CZPS1"><span>Support</span></a>
   </nav>
@@ -28,7 +28,6 @@
 
 <nav class="dots" aria-label="Pages">
   <a href="#top"><span>Start</span></a>
-  <a href="#power-options"><span>Power Options</span></a>
   <a href="#infinity-blade"><span>Infinity Blade</span></a>
   <a href="#next"><span>Next</span></a>
   <a href="#start-screen-music"><span>Start Screen Music</span></a>
@@ -41,44 +40,14 @@
 <section class="hero" id="top">
   <div class="logo"><img src="img/banner.png" alt="RODI, with a glass eagle over the letters" width="1200" height="400"></div>
   <h1>Apps, Ports and Homebrew for the PS Vita</h1>
-  <a class="button" href="#power-options"><span>Start</span></a>
+  <a class="button" href="#infinity-blade"><span>Start</span></a>
 </section>
-
-<article id="power-options" data-repo="poweroptions_vita">
-  <h2>Power Options</h2>
-  <p class="kind">PS Vita Plugin</p>
-  <p class="line">A Restart button on the PS Vita's power‑off screen, built from the Vita's own parts.</p>
-  <img class="shot" src="img/power-options.webp" alt="The PS Vita's power-off screen with Power Options: Restart, Power Off and Cancel, one above the other" width="1544" height="904">
-  <p class="get">
-    <a class="button" data-file="\.suprx$" href="https://github.com/rodingley/poweroptions_vita/releases/download/v1.0/PowerOptions.suprx" aria-label="Download Power Options"><span>Download</span></a>
-    <button class="button" type="button" popovertarget="power-options-install" aria-label="How to Install Power Options"><span>How to Install</span></button>
-  </p>
-  <p class="meta">Version <span data-version>1.0</span><span class="live" hidden>, <span data-downloads></span> downloads</span></p>
-  <div class="sheet" id="power-options-install" popover role="dialog" aria-labelledby="power-options-title">
-    <div class="top"><h3 id="power-options-title">Install Power Options</h3><button class="close" type="button" popovertarget="power-options-install" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
-    <div class="body">
-      <ol>
-        <li>Copy <code>PowerOptions.suprx</code> to <code>ur0:tai/</code>.</li>
-        <li>In <code>ur0:tai/config.txt</code>, add this line under <code>*main</code>: <code>ur0:tai/PowerOptions.suprx</code></li>
-        <li>Restart the Vita.</li>
-      </ol>
-      <p>Hold the power button to see it. To remove it, delete that line and restart. If the Vita ever won't start, hold L while it boots: Ensō then skips all plugins.</p>
-      <dl>
-        <div><dt>Released</dt><dd data-date>26 December 2026</dd></div>
-        <div><dt>Works On</dt><dd>PS Vita, every homebrew firmware, 3.60 to 3.74, with taiHEN</dd></div>
-        <div><dt>Tested On</dt><dd>PCH-1000 with 3.65</dd></div>
-        <div><dt>Updates</dt><dd>By itself</dd></div>
-      </dl>
-      <p class="more"><a href="https://github.com/rodingley/poweroptions_vita">Power Options on GitHub</a></p>
-    </div>
-  </div>
-</article>
 
 <article id="infinity-blade" data-repo="infinityblade_vita">
   <h2>Infinity Blade</h2>
   <p class="kind">PS Vita Port</p>
   <p class="line">An unofficial fan port of the iOS game, with full button and stick controls, trophies and up to 60 frames a second. You need your own copy.</p>
-  <img class="shot" src="img/infinity-blade.webp" alt="Infinity Blade: the logo in the sky beside the God King's castle on its hill" width="1370" height="802" loading="lazy">
+  <img class="shot" src="img/infinity-blade.webp" alt="Infinity Blade: the logo in the sky beside the God King's castle on its hill" width="1370" height="802">
   <p class="get">
     <a class="button" data-file="_v[\d.]+\.zip$" href="https://github.com/rodingley/infinityblade_vita/releases/download/v1.0.1/InfinityBlade_Vita_v1.0.1.zip" aria-label="Download Infinity Blade"><span>Download</span></a>
     <button class="button" type="button" popovertarget="infinity-blade-install" aria-label="How to Install Infinity Blade"><span>How to Install</span></button>
