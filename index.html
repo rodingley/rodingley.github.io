@@ -46,25 +46,25 @@
 <article id="infinity-blade" data-repo="infinityblade_vita">
   <h2>Infinity Blade</h2>
   <p class="kind">PS Vita Port</p>
-  <p class="line">An unofficial fan port of the iOS game, with full button and stick controls, trophies and 60 frames a second. You need your own copy.</p>
+  <p class="line">An unofficial fan port of the iOS game, with full button and stick controls, trophies and up to 60 frames a second. You need your own copy.</p>
   <img class="shot" src="img/infinity-blade.webp" alt="Infinity Blade: the logo in the sky beside the God King's castle on its hill" width="1370" height="802">
   <p class="get">
-    <a class="button" data-file="_v[\d.]+\.zip$" href="https://github.com/rodingley/infinityblade_vita/releases/download/v1.0/InfinityBlade_Vita_v1.0.zip" aria-label="Download Infinity Blade"><span>Download</span></a>
+    <a class="button" data-file="_v[\d.]+\.zip$" href="https://github.com/rodingley/infinityblade_vita/releases/download/v1.0.1/InfinityBlade_Vita_v1.0.1.zip" aria-label="Download Infinity Blade"><span>Download</span></a>
     <button class="button" type="button" popovertarget="infinity-blade-install" aria-label="How to Install Infinity Blade"><span>How to Install</span></button>
   </p>
-  <p class="meta">Version <span data-version>1.0</span><span class="live" hidden>, <span data-downloads></span> downloads</span></p>
+  <p class="meta">Version <span data-version>1.0.1</span><span class="live" hidden>, <span data-downloads></span> downloads</span></p>
   <div class="sheet" id="infinity-blade-install" popover role="dialog" aria-labelledby="infinity-blade-title">
     <div class="top"><h3 id="infinity-blade-title">Install Infinity Blade</h3><button class="close" type="button" popovertarget="infinity-blade-install" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
     <div class="body">
       <ol>
-        <li>Install <code>kubridge.skprx</code> (under <code>*KERNEL</code> in your taiHEN <code>config.txt</code>) and have <code>libshacccg.suprx</code> in <code>ur0:data/</code>. The ShaRKBR33D app puts it there.</li>
+        <li>Install the newest <code>kubridge.skprx</code> from <a href="https://github.com/bythos14/kubridge/releases">bythos14's page</a> (under <code>*KERNEL</code> in your taiHEN <code>config.txt</code>) and have <code>libshacccg.suprx</code> in <code>ur0:data/</code>. The ShaRKBR33D app puts it there.</li>
         <li>For the trophies, install Rinnegatamante's NoTrpDrm plugin (under <code>*main</code>).</li>
         <li>Copy <code>InfinityBlade.vpk</code> to <code>ux0:VPK/</code>, then in VitaShell highlight it, press X and choose Yes.</li>
         <li>Add your own copy of Infinity Blade 1.4.3 for iOS (a decrypted IPA), one of two ways:<br><strong>On a computer (quicker):</strong> rename a copy of the IPA from <code>.ipa</code> to <code>.zip</code>, unzip it and copy the whole <code>Payload</code> folder to <code>ux0:data/InfinityBlade/</code>.<br><strong>On the Vita (one file to copy):</strong> copy the IPA as it is to <code>ux0:data/InfinityBlade/</code>. The game unpacks it the first time it starts, which takes a few minutes.</li>
       </ol>
       <p>The download's <code>README.txt</code> has the full guide and the controls.</p>
       <dl>
-        <div><dt>Released</dt><dd data-date>25 December 2026</dd></div>
+        <div><dt>Released</dt><dd data-date>26 December 2026</dd></div>
         <div><dt>Tested On</dt><dd>PCH-1000 with 3.65</dd></div>
         <div><dt>Plays</dt><dd>Offline, with no adverts or purchases</dd></div>
         <div><dt>Updates</dt><dd>Checks when it starts, and asks first</dd></div>
